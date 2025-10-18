@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naeem Study World</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+header { background-color: #0d47a1; color: white; text-align:center; padding:50px 20px; }
+header h1 { margin:0; font-size:2.5em; }
+header p { margin:10px 0 0; font-size:1.2em; }
+
+.breaking-news { background-color:#ff9800; overflow:hidden; white-space:nowrap; padding:10px; border-radius:5px; margin:20px; }
+.breaking-news span { display:inline-block; padding-right:50px; animation:marquee 15s linear infinite; color:black; font-weight:bold; }
+@keyframes marquee { 0% { transform:translateX(100%); } 100% { transform:translateX(-100%); } }
+
+.section { padding:20px; margin:20px; border-radius:10px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+.section h2 { margin-top:0; }
+
+.btn { padding:10px 15px; border-radius:5px; display:inline-block; margin-top:10px; text-decoration:none; transition:0.3s; font-weight:bold; color:white; }
+.btn:hover { opacity:0.9; }
+.result-btn { background-color:#4caf50; } /* রেজাল্ট চেক করুন */
+
+.flex-container { display:flex; gap:20px; flex-wrap:wrap; }
+.flex-item { flex:1; min-width:250px; padding:15px; border-radius:10px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+
+.notice-title { 
+  background-color:#4caf50; color:white; padding:12px; margin-bottom:5px; border-radius:5px; cursor:pointer; font-weight:bold;
+  transition:0.3s;
+}
+.notice-title:hover { background-color:#43a047; }
+.notice-detail { 
+  display:none; padding:12px; margin-bottom:15px; background-color:#f5f5f5; color:black; border-left:5px solid #4caf50; border-radius:5px;
+  transition:0.3s;
+}
+
+.general-knowledge { background-color:#ffeb3b; padding:15px; border-radius:10px; color:black; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+.tips { background:#0d47a1; padding:20px; margin:20px 0; border-radius:10px; color:white; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+.subscribe { background:#4caf50; padding:20px; margin:20px 0; border-radius:10px; color:white; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+
+.social-btn { padding:10px 15px; border-radius:5px; display:inline-block; margin-right:10px; color:white; text-decoration:none; font-weight:bold; transition:0.3s;}
+.social-btn:hover { opacity:0.8; }
+
+.youtube { background-color:#4caf50; color:white; font-weight:bold; }
+.facebook-red { background-color:#f44336; color:white; font-weight:bold; }
+.subscribe-btn { background-color:#f44336; color:#ffeb3b; border:none; border-radius:5px; padding:10px 15px; margin-top:10px; cursor:pointer; font-weight:bold; transition:0.3s;}
+.subscribe-btn:hover { opacity:0.9; }
+
+/* সব খুলুন/বন্ধ করুন বাটন নীল */
+.control-btn { margin-top:10px; padding:10px 15px; background:#0d47a1; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:bold; transition:0.3s;}
+.control-btn:hover { opacity:0.9; }
+
+/* Responsive */
+@media(max-width:768px) {
+  .flex-container { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Naeem Study World</h1>
+<p>শিক্ষা বিষয়ক সকল আপডেট পেতে সাথেই থাকুন</p>
+</header>
+
+<div class="breaking-news">
+  <span>নোটিশ ১ • নোটিশ ২ • নোটিশ ৩ • নোটিশ ৪ • নোটিশ ৫</span>
+</div>
+
+<div class="section">
+<h2>রেজাল্ট চেক করুন</h2>
+<a href="http://www.educationboardresults.gov.bd/" target="_blank" class="btn result-btn">রেজাল্ট চেক করুন</a>
+</div>
+
+<div class="section">
+<h2>Update News</h2>
+<div class="notice-title" onclick="toggleNotice('update1')">নোটিশ ১: পরীক্ষার তারিখ ঘোষণা</div>
+<div class="notice-detail" id="update1">পরীক্ষার তারিখ, সময়সূচি এবং নির্দেশনাগুলো এখানে লেখা থাকবে।</div>
+
+<div class="notice-title" onclick="toggleNotice('update2')">নোটিশ ২: রেজিস্ট্রেশন প্রক্রিয়া</div>
+<div class="notice-detail" id="update2">রেজিস্ট্রেশন করার নিয়মাবলী এখানে লেখা থাকবে।</div>
+
+<button class="control-btn" onclick="openAll('update')">সব খুলুন</button>
+<button class="control-btn" onclick="closeAll('update')">সব বন্ধ করুন</button>
+</div>
+
+<div class="section flex-container">
+<div class="flex-item">
+<h2>SSC নোটিশ</h2>
+<div class="notice-title" onclick="toggleNotice('ssc1')">SSC নোটিশ ১</div>
+<div class="notice-detail" id="ssc1">SSC পরীক্ষার বিস্তারিত এবং নির্দেশনা এখানে লেখা থাকবে।</div>
+<div class="notice-title" onclick="toggleNotice('ssc2')">SSC নোটিশ ২</div>
+<div class="notice-detail" id="ssc2">SSC রেজিস্ট্রেশন এবং অন্যান্য তথ্য এখানে লেখা থাকবে।</div>
+<button class="control-btn" onclick="openAll('ssc')">সব খুলুন</button>
+<button class="control-btn" onclick="closeAll('ssc')">সব বন্ধ করুন</button>
+</div>
+
+<div class="flex-item">
+<h2>HSC নোটিশ</h2>
+<div class="notice-title" onclick="toggleNotice('hsc1')">HSC নোটিশ ১</div>
+<div class="notice-detail" id="hsc1">HSC পরীক্ষার সময়সূচি এবং নির্দেশনা এখানে লেখা থাকবে।</div>
+<div class="notice-title" onclick="toggleNotice('hsc2')">HSC নোটিশ ২</div>
+<div class="notice-detail" id="hsc2">HSC রেজিস্ট্রেশন এবং অন্যান্য তথ্য এখানে লেখা থাকবে।</div>
+<button class="control-btn" onclick="openAll('hsc')">সব খুলুন</button>
+<button class="control-btn" onclick="closeAll('hsc')">সব বন্ধ করুন</button>
+</div>
+</div>
+
+<div class="section flex-container">
+<div class="flex-item">
+<h2>জাতীয় বিশ্ববিদ্যালয়</h2>
+<div class="notice-title" onclick="toggleNotice('nu1')">NU নোটিশ ১</div>
+<div class="notice-detail" id="nu1">জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষা ও রেজিস্ট্রেশন সংক্রান্ত বিস্তারিত এখানে লেখা থাকবে।</div>
+<div class="notice-title" onclick="toggleNotice('nu2')">NU নোটিশ ২</div>
+<div class="notice-detail" id="nu2">NU ফলাফল প্রকাশ এবং অন্যান্য তথ্য এখানে লেখা থাকবে।</div>
+<button class="control-btn" onclick="openAll('nu')">সব খুলুন</button>
+<button class="control-btn" onclick="closeAll('nu')">সব বন্ধ করুন</button>
+</div>
+
+<div class="flex-item">
+<h2>Scholarship Result</h2>
+<div class="notice-title" onclick="toggleNotice('sch1')">Scholarship নোটিশ ১</div>
+<div class="notice-detail" id="sch1">স্কলারশিপ রেজাল্ট এবং প্রয়োজনীয় তথ্য এখানে লেখা থাকবে।</div>
+<div class="notice-title" onclick="toggleNotice('sch2')">Scholarship নোটিশ ২</div>
+<div class="notice-detail" id="sch2">স্কলারশিপ আবেদন ও ফলাফল সম্পর্কিত বিস্তারিত এখানে লেখা থাকবে।</div>
+<button class="control-btn" onclick="openAll('sch')">সব খুলুন</button>
+<button class="control-btn" onclick="closeAll('sch')">সব বন্ধ করুন</button>
+</div>
+</div>
+
+<div class="section general-knowledge">
+<h2>সাধারণ জ্ঞান পরীক্ষা</h2>
+<p>শিক্ষার্থীদের জন্য সাধারণ জ্ঞান পরীক্ষা নেওয়ার অংশ এখানে লেখা থাকবে।</p>
+</div>
+
+<div class="section tips">
+<h2>স্টাডি টিপস</h2>
+<p>শিক্ষার্থীদের জন্য বিভিন্ন স্টাডি টিপস শেয়ার করা হবে।</p>
+</div>
+
+<div class="section subscribe">
+<h2>Subscribe করুন</h2>
+<input type="email" placeholder="আপনার ইমেইল লিখুন" style="padding:10px; width:250px;">
+<button class="subscribe-btn">Subscribe</button>
+</div>
+
+<div class="section flex-container">
+<a href="https://youtube.com/@nsworld..?si=mbN0S_TA-XR4mazt" target="_blank" class="social-btn youtube">YouTube চ্যানেল</a>
+<a href="https://www.facebook.com/share/17AYfkT6YL/" target="_blank" class="social-btn facebook-red">Facebook Page</a>
+</div>
+
+<footer style="text-align:center; padding:20px;">&copy; 2025 Naeem Study World | All Rights Reserved</footer>
+
+<script>
+function toggleNotice(id){
+  const detail = document.getElementById(id);
+  detail.style.display = (detail.style.display==='block') ? 'none' : 'block';
+}
+
+function openAll(section){
+  const allDetails = document.querySelectorAll('.'+section+'-notice');
+  allDetails.forEach(d=>d.style.display='block');
+}
+
+function closeAll(section){
+  const allDetails = document.querySelectorAll('.'+section+'-notice');
+  allDetails.forEach(d=>d.style.display='none');
+}
+</script>
+
+</body>
+</html>
